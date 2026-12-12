@@ -5,9 +5,8 @@ import { acl } from '@server/acl/aclFactory';
 
 import useCurrentRoute from '@client/hooks/useCurrentRoute';
 import { usePersonRoles } from '@client/hooks/usePersonRoles';
-import { cn } from '@client/lib/utils';
 
-import { buttonVariants } from '../ui/button';
+import { Button } from '../ui/button';
 import { ContestIcon } from '../ui/contestIcon';
 import {
 	DropdownMenu,
@@ -15,7 +14,9 @@ import {
 	DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
 import DropdownLinkItem from './dropdownLinkItem';
-import NavigationBar from './navigationBar';
+import NavigationBar, {
+	navigationDropdownContentClassName,
+} from './navigationBar';
 
 const links = [
 	{ name: 'Úlohy', link: '' },
@@ -92,22 +93,38 @@ export default function ContestNavigationBar({
 	return (
 		<NavigationBar links={links}>
 			<DropdownMenu>
-				<DropdownMenuTrigger>
-					<div className={cn(buttonVariants({ variant: 'ghost' }))}>
+				<DropdownMenuTrigger asChild>
+					<Button
+						variant="ghost"
+						className="w-full justify-start lg:w-auto lg:justify-center"
+					>
 						{selectedYear.year}. ročník <ArrowDown />
-					</div>
+					</Button>
 				</DropdownMenuTrigger>
-				<DropdownMenuContent>{yearItems}</DropdownMenuContent>
+				<DropdownMenuContent
+					align="start"
+					className={navigationDropdownContentClassName}
+				>
+					{yearItems}
+				</DropdownMenuContent>
 			</DropdownMenu>
 
 			<DropdownMenu>
-				<DropdownMenuTrigger>
-					<div className={cn(buttonVariants({ variant: 'ghost' }))}>
+				<DropdownMenuTrigger asChild>
+					<Button
+						variant="ghost"
+						className="w-full justify-start lg:w-auto lg:justify-center"
+					>
 						<ContestIcon contestSymbol={selectedContest.symbol} />
 						{selectedContest.name} <ArrowDown />
-					</div>
+					</Button>
 				</DropdownMenuTrigger>
-				<DropdownMenuContent>{contestItems}</DropdownMenuContent>
+				<DropdownMenuContent
+					align="start"
+					className={navigationDropdownContentClassName}
+				>
+					{contestItems}
+				</DropdownMenuContent>
 			</DropdownMenu>
 		</NavigationBar>
 	);
